@@ -1,13 +1,211 @@
 <!DOCTYPE html>
+
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>MP1</title>
-    </head>
-    <body>
-        <h1>Hello World! Welcome to MP1!</h1>
-        <img src="assets/image.jpg">
-    </body>
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gift Plaza</title>
+  <link rel="stylesheet" href="css/main.scss" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+</head>
+
+<body>
+  <header id="site-header" class="stripe stripe--header">
+    <div class="container">
+      <h1 class="logo">Gift Plaza</h1>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About Us</a>
+        <a href="#testimonials">Testimonials</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="home" class="hero">
+      <video autoplay muted loop playsinline class="hero__video">
+        <source src="assets/intro.mp4" type="video/mp4">
+      </video>
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <h2>Welcome to Gift Plaza</h2>
+        <p>Your one-stop shop for all your gifting needs!</p>
+      </div>
+    </section>
+
+    <section id="products" class="stripe">
+      <div class="container">
+        <h2>Shop Now</h2>
+
+        <div class="features">
+          <div class="feature">
+            <div class="feature__icon"><i class="fa-solid fa-bag-shopping"></i></div>
+            <h3>New Arrivals</h3>
+            <p>Be the first to explore our latest gift items — from trendy mugs and notebooks to unique candles and
+              seasonal specials.</p>
+          </div>
+
+          <div class="feature">
+            <div class="feature__icon"><i class="fa-solid fa-face-smile"></i></div>
+            <h3>Cosmetic Picks</h3>
+            <p>Discover hand-picked cosmetics that our customers love — everyday skincare, timeless lip shades, and
+              fragrances that make every day feel special.</p>
+          </div>
+
+          <div class="feature">
+            <div class="feature__icon"><i class="fa-solid fa-gift"></i></div>
+            <h3>Gift Combos</h3>
+            <p>Surprise your loved ones with curated gift sets — birthday hampers, festive bundles, or a custom combo
+              tailored just for your occasion.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="gallery" class="stripe">
+      <div class="container">
+        <h2>Collections</h2>
+
+        <div class="gallery-grid">
+          <button class="gallery-tile" type="button" data-category="food">
+            <img src="assets/food.PNG" alt="Food Bites">
+            <span class="zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+          </button>
+
+          <button class="gallery-tile" type="button" data-category="drinks">
+            <img src="assets/drink.PNG" alt="Drink Bites">
+            <span class="zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+          </button>
+
+          <button class="gallery-tile" type="button" data-category="clearance">
+            <img src="assets/clearance.PNG" alt="Clearance Sale">
+            <span class="zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="stripe">
+      <div class="container">
+        <h2>About Us</h2>
+        <p>
+          Gift Plaza is a family-run gift and cosmetics shop founded in 1953, right in the heart of Pune.
+          For over seven decades, we have been helping our customers celebrate life’s special moments
+          with thoughtful gifts, timeless cosmetics, and personal service.
+          Our shelves are filled with curated treasures for every occasion, from birthdays to weddings.
+          We take pride in being part of Pune’s community and traditions.
+        </p>
+      </div>
+    </section>
+
+    <section id="heritage" class="stripe stripe--bg">
+      <div class="overlay">
+        <h2>Since 1953</h2>
+        <p>Seven decades of gifts, cosmetics, and community.</p>
+      </div>
+    </section>
+
+    <section id="testimonials" class="stripe">
+      <div class="container">
+        <h2>Testimonials</h2>
+
+        <div class="carousel" aria-roledescription="carousel">
+          <button class="carousel__nav prev" aria-label="Previous slide">‹</button>
+
+          <div class="carousel__viewport">
+            <div class="carousel__track" id="carousel-track">
+              <div class="slide testimonial">
+                <div class="testimonial-card">
+                  <p>"Found the perfect birthday hamper in minutes. Lovely staff and beautiful packaging. My go-to gift
+                    shop in Pune!"</p>
+                  <span>— ABC</span>
+                  <div class="stars">★★★★★</div>
+                </div>
+              </div>
+
+              <div class="slide testimonial">
+                <div class="testimonial-card">
+                  <p>"FI ordered a custom combo for Diwali and it was a hit with the whole family! Great value and quick
+                    service."</p>
+                  <span>— LMN</span>
+                  <div class="stars">★★★★★</div>
+                </div>
+              </div>
+
+              <div class="slide testimonial">
+                <div class="testimonial-card">
+                  <p>"Their skincare picks are spot on. The team helped me choose a routine that actually works. Highly
+                    recommend."</p>
+                  <span>— XYZ</span>
+                  <div class="stars">★★★★★</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <button class="carousel__nav next" aria-label="Next slide">›</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal" id="product-modal" aria-hidden="true" role="dialog" aria-modal="true"
+      aria-labelledby="product-modal-title">
+      <div class="modal__backdrop" data-close></div>
+      <div class="modal__dialog product-dialog">
+        <button class="modal__close" type="button" aria-label="Close" data-close>
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h3 id="product-modal-title">Collection</h3>
+        <div id="product-modal-body"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer id="site-footer" class="stripe stripe--footer">
+    <div class="container footer-columns">
+      <div class="footer-col">
+        <h3>Opening Hours</h3>
+        <ul class="hours">
+          <li><span>Monday - Saturday</span><span>10:00AM – 9:00PM</span></li>
+          <li><span>Sunday</span><span>6:00PM - 9:00PM</span></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Location</h3>
+        <address class="footer-address">
+          Shop No. 53<br>
+          Clover Centre<br>
+          Pune, Maharashtra, India
+        </address>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <p class="footer-line"><i class="fa-solid fa-phone"></i> <a href="tel:+919876543210">+91 98765 43210</a></p>
+
+        <p class="footer-line">Follow Us on Social Media:</p>
+        <div class="social-icons">
+          <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i
+              class="fa-brands fa-instagram"></i></a>
+          <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <small>©<span id="year"></span> Gift Plaza. All rights reserved.</small>
+    </div>
+  </footer>
+
+
+  <script src="js/main.js"></script>
+</body>
+
 </html>
